@@ -83,6 +83,143 @@ footer{text-align:center;padding:25px;color:#858da5;font-size:15px}
  .letter{padding:24px 19px;font-size:20px}
  .wide{max-width:90%}
 }
+#cake {
+  min-height: 100vh;
+  text-align: center;
+}
+
+.cake-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  overflow: hidden;
+}
+
+.cake-screen h1 {
+  color: #e5d4ff;
+  font-family: cursive;
+  font-size: 2.3rem;
+  animation: birthdayGlow 3s ease-in-out infinite;
+}
+
+.cake-screen p {
+  color: #d8c9f5;
+}
+
+.cake {
+  position: relative;
+  width: 210px;
+  height: 190px;
+  margin: 50px auto 25px;
+  animation: cakeFloat 3s ease-in-out infinite;
+}
+
+.layer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.layer-bottom {
+  bottom: 0;
+  width: 200px;
+  height: 65px;
+  background: #a77bba;
+}
+
+.layer-middle {
+  bottom: 55px;
+  width: 180px;
+  height: 55px;
+  background: #d6a5d8;
+}
+
+.layer-top {
+  bottom: 100px;
+  width: 160px;
+  height: 45px;
+  background: #f1d5eb;
+}
+
+.candle {
+  position: absolute;
+  width: 12px;
+  height: 48px;
+  background: linear-gradient(#fff2b0, #d8a5ff);
+  left: 50%;
+  bottom: 140px;
+  transform: translateX(-50%);
+  border-radius: 4px;
+  z-index: 5;
+}
+
+.flame {
+  position: absolute;
+  width: 16px;
+  height: 23px;
+  background: #ffbf69;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  top: -24px;
+  left: -2px;
+  box-shadow: 0 0 20px #ffbd59;
+  animation: flicker 0.7s ease-in-out infinite alternate;
+}
+
+.cake-message {
+  margin-top: 15px;
+  font-style: italic;
+}
+
+#cutCake {
+  margin-top: 30px;
+  padding: 14px 28px;
+  border: 1px solid #c7a8ff;
+  border-radius: 30px;
+  background: #c7a8ff;
+  color: #211633;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+#cutCake:hover {
+  transform: scale(1.05);
+}
+
+@keyframes flicker {
+  from {
+    transform: rotate(-45deg) scale(1);
+    opacity: 0.85;
+  }
+  to {
+    transform: rotate(-40deg) scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes cakeFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes birthdayGlow {
+  0%, 100% {
+    text-shadow: 0 0 8px #a78bfa;
+  }
+  50% {
+    text-shadow: 0 0 22px #d8b4fe;
+  }
+}
 </style>
 </head>
 <body>
@@ -95,6 +232,29 @@ footer{text-align:center;padding:25px;color:#858da5;font-size:15px}
  <p class="sub">Some things are better felt than said.<br>But today, I tried saying them anyway.</p>
  <button class="btn" onclick="openGift()">Open your little surprise ✦</button>
  <p class="small" style="margin-top:45px">Scroll slowly · it's all yours</p>
+</section>
+
+<section id="cake" class="hidden">
+  <div class="cake-screen">
+    <h1>Happy Birthday, Silky ♡</h1>
+    <p>Make a wish, birthday girl ✨</p>
+
+    <div class="cake">
+      <div class="candle">
+        <div class="flame"></div>
+      </div>
+
+      <div class="layer layer-top"></div>
+      <div class="layer layer-middle"></div>
+      <div class="layer layer-bottom"></div>
+    </div>
+
+    <p class="cake-message">
+      A little birthday magic, just for you.
+    </p>
+
+    <button id="cutCake">Cut the cake ♡</button>
+  </div>
 </section>
 
 <section id="gift" class="hidden">
@@ -172,13 +332,21 @@ footer{text-align:center;padding:25px;color:#858da5;font-size:15px}
 
 <script>
 function openGift(){
+ document.getElementById('cake').classList.remove('hidden');
+ document.getElementById('cake').scrollIntoView({behavior:'smooth'});
+}
+
+document.getElementById('cutCake').addEventListener('click',function(){
+ document.getElementById('cake').classList.add('hidden');
  document.getElementById('gift').classList.remove('hidden');
  document.getElementById('ending').classList.remove('hidden');
  document.getElementById('gift').scrollIntoView({behavior:'smooth'});
-}
+});
+
 function musicLink(){
  window.open('https://www.youtube.com/results?search_query=Madhubala+song','_blank');
 }
+
 const sky=document.getElementById('stars');
 for(let i=0;i<100;i++){
  const s=document.createElement('div');
